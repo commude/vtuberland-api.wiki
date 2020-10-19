@@ -24,3 +24,11 @@
 |   LARAVEL    |   7.x    |
 |     PHP      |  ^7.2.5  |
 |    MYSQL     |   ^8.0   |
+
+## Troubleshooting
+
+1. If AWS CodePipeline takes too long to complete (max. 5 mins)
+   1. Terminate / Cancel the current active deployment from CodeDeploy.
+   2. Open SSH, go to `/var/www/app`.
+   3. Execute `php artisan up` to make the server live.
+   4. *RETRY* the latest cancelled / terminated deployment.
